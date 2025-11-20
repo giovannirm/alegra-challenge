@@ -1,0 +1,27 @@
+{
+  "name": "orchestrator-service",
+  "version": "1.0.0",
+  "description": "Saga Orchestrator for Lunch Day Alegra",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "prod": "node dist/index.js",
+    "build": "tsc",
+    "test": "jest"
+  },
+  "keywords": ["orchestrator", "saga", "microservices"],
+  "author": "Alegra",
+  "license": "MIT",
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "uuid": "^9.0.1",
+    "lunch-day-extension": "file:../lunch-day-extension/lunch-day-extension-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/uuid": "^9.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
+

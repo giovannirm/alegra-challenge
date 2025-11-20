@@ -1,0 +1,33 @@
+{
+    "name": "kitchen-service",
+    "version": "1.0.0",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "tsx watch --env-file=.env.local src/index.ts",
+        "build": "npx rimraf ./dist && tsc",
+        "prod": "node dist/index.js",
+        "add-extension": "npm uninstall lunch-day-extension && npm install ../lunch-day-extension/lunch-day-extension-1.0.0.tgz",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:cov": "jest --coverage"
+    },
+    "type": "commonjs",
+    "keywords": [],
+    "author": "Giovanni Rojas",
+    "license": "ISC",
+    "description": "",
+    "devDependencies": {
+        "@types/jest": "^30.0.0",
+        "@types/node": "^22.15.30",
+        "jest": "^30.0.1",
+        "ts-jest": "^29.4.0",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.19.4",
+        "typescript": "^5.8.3"
+    },
+    "dependencies": {
+        "kafkajs": "^2.2.4",
+        "lunch-day-extension": "file:../lunch-day-extension/lunch-day-extension-1.0.0.tgz",
+        "uuid": "^11.1.0"
+    }
+}

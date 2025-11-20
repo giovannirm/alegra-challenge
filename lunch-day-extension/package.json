@@ -1,0 +1,25 @@
+{
+    "name": "lunch-day-extension",
+    "version": "1.0.0",
+    "description": "This extension is for the Alegra technical challenge.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "private": true,
+    "type": "commonjs",
+    "scripts": {
+        "build": "npx rimraf ./dist && tsc",
+        "pack": "npm run build && npm pack"
+    },
+    "files": [
+        "dist/**/*"
+    ],
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "author": "Giovanni Rojas",
+    "license": "ISC",
+    "devDependencies": {
+        "@types/node": "^22.15.29",
+        "typescript": "^5.8.3"
+    }
+}

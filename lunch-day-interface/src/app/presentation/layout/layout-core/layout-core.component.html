@@ -1,0 +1,14 @@
+<div class="container">
+    <app-header />
+    <div class="container__main main">
+        <app-sidebar />
+        <div
+            class="main__content"
+            [ngClass]="{
+                'main__content-withSidebar': isSidebarVisible,
+            }"
+        >
+            <router-outlet />
+        </div>
+    </div>
+</div>

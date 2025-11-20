@@ -1,0 +1,46 @@
+@use "layout/variables" as variable
+
+.service
+    height: 100%
+    display: flex
+    gap: 1.5rem
+    border-radius: 0.5rem
+    padding: 2rem 1.5rem
+    background-color: #fff
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1)
+
+    img
+        width: 30%
+        height: 100%
+        align-self: start
+        justify-self: center
+
+.content
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+    gap: 1rem
+
+    &__title
+        font-size: 1.5rem
+        color: var(--text-text-neutral-primary)
+        font-style: normal
+        font-weight: 700
+        line-height: 1rem
+
+    &__description
+        font-size: 1rem
+        color: var(--text-text-neutral-secondary)
+        font-style: normal
+        font-weight: 400
+        line-height: 1.5rem
+
+@media screen and (width < variable.$sm)
+    .service
+        flex-direction: column
+        padding: 1.5rem 1rem
+
+        img
+            align-self: center
+            width: 50%

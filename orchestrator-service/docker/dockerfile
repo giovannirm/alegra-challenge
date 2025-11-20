@@ -1,0 +1,32 @@
+FROM node:20-alpine
+
+WORKDIR /usr/src/app
+
+# Copiar package.json
+COPY orchestrator-service/package*.json ./
+
+# Copiar lunch-day-extension
+RUN mkdir -p /usr/src/lunch-day-extension
+COPY lunch-day-extension/lunch-day-extension-1.0.0.tgz /usr/src/lunch-day-extension/
+
+# Instalar dependencias
+RUN npm install
+
+# Copiar código fuente
+COPY orchestrator-service/src ./src
+COPY orchestrator-service/tsconfig.json ./
+
+# Compilar TypeScript
+RUN npm run build
+
+# Crear usuario no-root
+RUN addgroup -g 1001 nodejs && \
+    adduser -u 1001 -G nodejs -s /bin/sh -D nodejs && \
+    chown -R nodejs:nodejs /usr/src/app
+
+USER nodejs
+
+EXPOSE 3050
+
+CMD ["npm", "run", "prod"]
+

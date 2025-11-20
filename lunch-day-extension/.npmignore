@@ -1,0 +1,5 @@
+libs
+node_modules
+.git
+.gitignore
+tsconfig.json

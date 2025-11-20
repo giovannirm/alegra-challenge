@@ -1,0 +1,42 @@
+@if (isItem(data)) {
+    <ng-container>
+        <!-- SUBITEMS -->
+        @if (data.items && data.visible === true) {
+            <a 
+                class="item"
+                (click)="toggleExpand()">
+                @if (data.img) {
+                    <img class="item__icon" src="/icons/sidebar/{{data.img.src}}.svg" [alt]="data.img.alt" />
+                }
+                <div class="item__collapse">
+                    <span class="item__span">{{ data.label }}</span>
+                    <img class="item__icon" [src]="srcExpanded" alt="expand-less" />
+                </div>
+            </a>
+        }
+    
+        <!-- ITEMS  -->
+        <a  [@if]="!data.items && data.visible"
+            [routerLink]="data.routerLink"
+            routerLinkActive="item-active"
+            #rla="routerLinkActive"
+            class="item">
+            @if (data.img) {
+                <img class="item__icon" [src]="getImgSrc(data.img, rla.isActive)" [alt]="data.img.alt" />
+            }
+            <span [class]="{
+                'item__not-img': !data.img
+            }" class="item__span">{{ data.label }}</span>
+        </a>    
+    </ng-container>
+}
+
+@if (isItemGroup(data)) {
+    <ng-container>
+        <ul [@collapse]="isExpanded ? 'expanded' : 'collapsed'">        
+            @for (item of data.items; track $index) { 
+                <li app-menu-item [data]="item"></li>
+            }
+        </ul>    
+    </ng-container>
+}

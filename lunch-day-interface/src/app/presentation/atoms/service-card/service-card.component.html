@@ -1,0 +1,10 @@
+@if (service) {
+<div class="service">
+    <img [src]="service.img.src" [alt]="service.img.alt" />
+    <div class="service__content content">
+        <h2 class="content__title">{{ service.title }}</h2>
+        <p class="content__description">{{ service.description }}</p>
+        <ng-content />
+    </div>
+</div>
+}

@@ -1,0 +1,10 @@
+<div class="container" *ngIf="config">
+    <app-label [label]="config.label" />
+    <app-input
+        [input]="config.input"
+        [readonly]="config.readonly"
+        [error]="error"
+        (emitValue)="handleChange($event)"
+        (emitFocus)="handleFocus()"
+    />
+</div>

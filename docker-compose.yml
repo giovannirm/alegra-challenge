@@ -1,0 +1,238 @@
+services:
+  redpanda-service:
+    image: redpandadata/redpanda:v23.3.15
+    container_name: redpanda-service
+    hostname: redpanda
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 150M
+      - --reserve-memory 64M
+      - --overprovisioned
+      - --node-id 0
+      - --check=false
+      - --kafka-addr PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+      - "9644:9644"
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+    networks:
+      broker-net:
+        aliases:
+          - redpanda
+    restart: unless-stopped
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.50
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9644/v1/status/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  manager-service:
+    build:
+      context: ./
+      dockerfile: ./manager-service/docker/dockerfile
+    container_name: manager-service
+    hostname: manager
+    env_file:
+      - ./manager-service/.env
+    environment:
+      - KAFKA_BROKER=redpanda:9092
+    ports:
+      - "3030:3030"
+    networks:
+      - broker-net
+    depends_on:
+      redpanda-service:
+        condition: service_healthy
+    restart: unless-stopped
+    command: npm run prod
+    mem_limit: 128m
+    mem_reservation: 64m
+    cpus: 0.25
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3030/v1/api/health || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  orchestrator-service:
+    build:
+      context: ./
+      dockerfile: ./orchestrator-service/docker/dockerfile
+    container_name: orchestrator-service
+    hostname: orchestrator
+    environment:
+      - KAFKA_BROKER=redpanda:9092
+      - KAFKA_CLIENT_ID=orchestrator-service
+      - PORT=3050
+    ports:
+      - "3050:3050"
+    networks:
+      - broker-net
+    depends_on:
+      redpanda-service:
+        condition: service_healthy
+      manager-service:
+        condition: service_healthy
+    restart: unless-stopped
+    command: npm run prod
+    mem_limit: 256m
+    mem_reservation: 128m
+    cpus: 0.35
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  kitchen-service:
+    build:
+      context: ./
+      dockerfile: ./kitchen-service/docker/dockerfile
+    container_name: kitchen-service
+    hostname: kitchen
+    env_file:
+      - ./kitchen-service/.env
+    environment:
+      - KAFKA_BROKER=redpanda:9092
+    ports:
+      - "3060:3060"
+    networks:
+      - broker-net
+    depends_on:
+      redpanda-service:
+        condition: service_healthy
+      orchestrator-service:
+        condition: service_started
+    restart: unless-stopped
+    command: npm run prod
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.50
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3060/v1/api/health || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  warehouse-service:
+    build:
+      context: ./
+      dockerfile: ./warehouse-service/docker/dockerfile
+    container_name: warehouse-service
+    hostname: warehouse
+    env_file:
+      - ./warehouse-service/.env
+    environment:
+      - KAFKA_BROKER=redpanda:9092
+    ports:
+      - "3090:3090"
+    networks:
+      - broker-net
+    depends_on:
+      redpanda-service:
+        condition: service_healthy
+      orchestrator-service:
+        condition: service_started
+    restart: unless-stopped
+    command: npm run prod
+    mem_limit: 256m
+    mem_reservation: 128m
+    cpus: 0.40
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3090/v1/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  history-service:
+    build:
+      context: ./
+      dockerfile: ./history-service/docker/dockerfile
+    container_name: history-service
+    hostname: history
+    env_file:
+      - ./history-service/.env
+    environment:
+      - KAFKA_BROKER=redpanda:9092
+    ports:
+      - "4020:4020"
+    networks:
+      - broker-net
+    depends_on:
+      redpanda-service:
+        condition: service_healthy
+      manager-service:
+        condition: service_healthy
+      kitchen-service:
+        condition: service_healthy
+      warehouse-service:
+        condition: service_healthy
+    restart: unless-stopped
+    command: npm run prod
+    mem_limit: 512m
+    mem_reservation: 256m
+    cpus: 0.50
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4020/v1/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  interface-service:
+    build:
+      context: ./
+      dockerfile: ./lunch-day-interface/docker/dockerfile
+    container_name: interface-service
+    hostname: interface
+    ports:
+      - "4300:80"
+    networks:
+      - interface-net
+    depends_on:
+      manager-service:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 64m
+    mem_reservation: 32m
+    cpus: 0.10
+
+volumes:
+  redpanda-data:
+
+networks:
+  broker-net:
+    driver: bridge
+  interface-net:
+    driver: bridge

@@ -1,0 +1,29 @@
+@use "layout/variables" as variable
+
+.container
+    background-color: var(--surface-background-surface-background)
+    min-height: 100vh
+    width: 100%
+
+.main
+    display: flex
+    position: relative
+    min-height: calc(100vh - 5.625rem)
+
+    &__content
+        margin-left: 0
+        width: 100%
+
+        &-withSidebar
+            width: calc(100% - 15.5rem)
+            margin-left: 15.5rem
+
+@media screen and (width <= variable.$md)
+    .main
+        &__content
+            margin-left: 0
+            width: 100%
+
+            &-withSidebar
+                width: 100%
+                margin-left: 0rem

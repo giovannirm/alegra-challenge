@@ -1,0 +1,30 @@
+<div class="container">
+    <div class="container__header header">
+        <h1 class="header__title">Jornada de Almuerzo Gratis</h1>
+    </div>
+
+    <div class="container__services"
+        [@if]="service" 
+        [formGroup]="orderForm.formGroup">
+        <service-card [service]="service">
+            <div>
+                <div>
+                    <label-input
+                        [config]="INPUT_CONFIG.DISHES_QUANTITY"
+                        [formControlName]="INPUT_CONFIG.DISHES_QUANTITY.input.name"
+                        [error]="orderForm.getFormInvalid(INPUT_CONFIG.DISHES_QUANTITY.input.name)" />
+                    @if (orderForm.getFormInvalid(INPUT_CONFIG.DISHES_QUANTITY.input.name)){
+                        <p class="input__error">
+                            {{ orderForm.getErrorField(INPUT_CONFIG.DISHES_QUANTITY.input.name) }}
+                        </p>
+                    } @else {
+                        <p class="input__hidden">&nbsp;</p>
+                    }
+                </div>
+                <div>
+                    <app-button [button]="BUTTON_CONFIG.ORDER_REQUEST" (click)="orderRequest()" [disabled]="orderForm.invalid" />
+                </div>
+            </div>
+        </service-card>
+    </div>
+</div>

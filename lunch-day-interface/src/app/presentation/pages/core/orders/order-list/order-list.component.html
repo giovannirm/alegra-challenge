@@ -1,0 +1,13 @@
+<div class="container">
+    @if ( data.length === 0 ) {
+        <div>
+            <p>Cargando órdenes o no se encontraron resultados.</p>
+        </div>
+    } @else {
+        <h1>Listado de órdenes</h1>
+        <app-table
+            [headers]="headers"
+            [data]="data">
+        </app-table>
+    }
+</div>

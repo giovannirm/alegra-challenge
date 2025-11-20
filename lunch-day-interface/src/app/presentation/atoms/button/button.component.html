@@ -1,0 +1,18 @@
+@if (button) {
+    <button
+        [disabled]="disabled"
+        [type]="button.type"
+        [disabled]="button.disabled"
+        class="button"
+        [ngClass]="{
+            disabled: disabled,
+            icon_buton: !button.text,
+            dark: button.type === ButtonType.Dark,
+            light: button.type === ButtonType.Light,
+            lightBlack: button.type === ButtonType.LightBlack,
+            cancel: button.type === ButtonType.Cancel,
+        }"
+    >
+        <span class="button__span">{{ button.text }}</span>
+    </button>
+}

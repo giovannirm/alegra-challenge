@@ -1,0 +1,51 @@
+.header
+    width: 100%
+    height: 5.625rem
+    border-bottom: 1px solid var(--border-border-neutral-primary)
+    background: var(--surface-surface-reverse)
+    top: 0
+    left: 0
+    z-index: 5
+    user-select: none
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05)
+
+.nav
+    height: 100%
+    width: 100%
+    display: flex
+    justify-content: space-between
+    align-items: center
+    padding: 1rem 2.5rem
+
+    &__menu
+        display: flex
+        gap: 1rem
+        align-items: center
+
+        &__img
+            cursor: pointer
+
+    &__hamburger
+        display: block
+        cursor: pointer
+        svg
+            width: 2rem
+            height: 2rem
+            color: var(--complementary-success-400)
+
+.imagootype
+    display: flex
+    gap: 1rem
+    cursor: pointer
+
+    &__isotype
+        width: 3.5rem
+        height: 3.5rem
+
+    &__logotype
+        width: 8rem
+        height: 3.5rem
+
+@media (width < 768px)
+    .nav
+        padding: 1rem 2rem

@@ -1,0 +1,8 @@
+@if(label) {
+    <div class="container">
+        <label class="container__label" [for]="label.name">{{ label.label }}</label>
+        @if (label.required) {
+            <span class="container__span">*</span>
+        }
+    </div>
+}
